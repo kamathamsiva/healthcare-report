@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechCare Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- ✅ EXACT NAV BAR FROM YOUR SCREENSHOT -->
+    <header class="top-nav">
+    <div class="nav-left">
+        <img src="assets/logo.png" alt="">
+    </div>
+
+    <nav class="nav-center">
+        <button class="nav-item active">
+            <img src="assets/overview.png" class="nav-icon">
+            Overview
+        </button>
+        <button class="nav-item">
+            <img src="assets/patient.png" class="nav-icon">
+            Patients
+        </button>
+        <button class="nav-item">
+            <img src="assets/schedule.png" class="nav-icon">
+            Schedule
+        </button>
+        <button class="nav-item">
+            <img src="assets/message.png" class="nav-icon">
+            Message
+        </button>
+        <button class="nav-item">
+            <img src="assets/transaction.png" class="nav-icon">
+            Transactions
+        </button>
+    </nav>
+
+    <div class="nav-right">
+        <img src="assets/doctor.png" class="doctor-avatar">
+        <div class="doctor-info">
+            <h4>Dr. Jose Simmons</h4>
+            <p>General Practitioner</p>
+            </div>   
+        </div>
+    </div>
+</header>
+
+
+
+
+    <!-- ✅ PAGE MAIN LAYOUT -->
+    <div class="dashboard">
+
+        <!-- ✅ LEFT SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>Patients</h2>
+                <img class="search-engine" src="assets/search1.png" alt="">
+            </div>
+
+            <!-- ✅ All patients loaded from API -->
+            <ul  id="patientList">
+                
+            </ul>
+        </aside>
+
+
+
+        <!-- ✅ MAIN CONTENT AREA -->
+        <main class="content">
+
+            <!-- ✅ DIAGNOSIS HISTORY -->
+
+            <div class="diagnosis-card">
+            <h2>Diagnosis History</h2>
+
+    <div class="bp-box">
+        <div class="bp-header">
+            <h3>Blood Pressure</h3>
+            <select class="duration-select">
+                <option>Last 6 months</option>
+                <option>Last 12 months</option>
+            </select>
+        </div>
+
+        <div class="bp-content">
+
+            <!-- ✅ CHART -->
+            <canvas id="bpChart"></canvas>
+
+            <!-- ✅ RIGHT SIDE LEGEND -->
+            <div class="bp-legend">
+
+                <!-- ✅ SYSTOLIC -->
+                <div class="legend-item">
+                    <span class="dot systolic-dot"></span>
+                    <span class="label">Systolic</span>
+                    <span class="value" id="sysValue">--</span>
+                    <p class="status" id="sysStatus">--</p>
+                </div>
+
+                <!-- ✅ DIASTOLIC -->
+                <div class="legend-item">
+                    <span class="dot diastolic-dot"></span>
+                    <span class="label">Diastolic</span>
+                    <span class="value" id="diaValue">--</span>
+                    <p class="status" id="diaStatus">--</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+            <!-- ✅ VITALS: respiratory, temperature, heart rate -->
+            <section class="vitals-row">
+
+                <div class="vital-card">
+                    <div class="vital-card-1">
+                        <img src="assets/icon-respiratory.png">
+                        <p>Respiratory Rate</p>
+                        <h2><span id="respRate">-- </span> bpm</h2>
+                      
+                        <p id="respStatus"></p>
+
+                    </div>
+                    
+                </div>
+
+                <div class="vital-card1">
+                    
+                    <img src="assets/icon-temperature.png">
+                    <div class="vital-card-1">
+                        <p>Temperature</p>
+                        <h2><span id="temperature">--</span> °F</h2>
+                        <p id="tempStatus">--</p>
+                    </div>
+                </div>
+
+                <div class="vital-card2">
+                    
+                    <img src="assets/icon-heart.png">
+                    <p>Heart Rate</p>
+                    <h2><span id="heartRate">--</span> bpm</h2>
+                    <p id="heartStatus">--</p>
+                </div>
+
+            </section>
+
+
+
+            <!-- ✅ DIAGNOSTIC LIST -->
+            <section class="card  sidebar-1">
+                <h3>Diagnostic List</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Problem / Diagnosis</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="diagnosisTable"></tbody>
+                </table>
+            </section> 
+
+                       
+        </main>
+
+
+
+        <!-- ✅ RIGHT PROFILE SECTION -->
+        <!-- ✅ RIGHT PROFILE SECTION -->
+<aside class="profile-card">
+    <img id="profilePic" class="profile-photo" src="">
+
+    <h2 class="pname" id="pname">--</h2>
+
+    <div class="info-block">
+
+        <p class="info-row">
+            <img src="assets/calendar.png" class="info-icon1">
+            <strong>Date of Birth:</strong> <span id="dob"></span>
+        </p>
+
+        <p class="info-row">
+            <img src="assets/gender.png" class="info-icon">
+            <strong>Gender:</strong> <span id="gender"></span>
+        </p>
+
+        <p class="info-row">
+            <img src="assets/phone.png" class="info-icon">
+            <strong>Contact:</strong> <span id="phone"></span>
+        </p>
+
+        <p class="info-row">
+            <img src="assets/PhoneIcon.png" class="info-icon">
+            <strong>Emergency:</strong> <span id="emergency"></span>
+        </p>
+
+        <p class="info-row">
+            <img src="assets/insurance.png" class="info-icon">
+            <strong>Insurance:</strong> <span id="insurance"></span>
+        </p>
+
+    </div>
+
+    <button class="info-btn">Show All Information</button>
+    <div class="profile-card1">
+        <div class="lab-results-right card">
+            <h3>Lab Results</h3>
+            <ul id="labResultsList"></ul>
+    </div>
+
+    </div>
+    
+</aside>
+    
+
+
+    </div>
+
+
+
+    <!-- ✅ SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
